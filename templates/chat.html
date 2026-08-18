@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChitChat</title>
+<link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body class="app-body">
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">◈ <b>ChitChat</b></div>
+    <nav>
+      <button class="nav active" data-panel="chats">▣ <span>Chats</span><b id="unread">0</b></button>
+      <button class="nav" onclick="openGroupModal()">👥 <span>Groups</span></button>
+      <button class="nav" data-panel="calls">☎ <span>Calls</span></button>
+      <button class="nav" data-panel="contacts">♧ <span>Contacts</span></button>
+      <button class="nav" data-panel="saved">▱ <span>Saved Messages</span></button>
+      <button class="nav" data-panel="settings">⚙ <span>Settings</span></button>
+    </nav>
+    <div class="profile-mini">
+      <div class="avatar" id="myAvatar">🙂</div>
+      <div><b id="myName">You</b><small>@<span id="myUsername">username</span> • Online</small></div>
+      <button onclick="logout()">⋮</button>
+    </div>
+  </aside>
+
+  <section class="chat-list" id="listPanel">
+    <div class="list-top"><h2 id="listTitle">Messages</h2><button id="newChatBtn" onclick="openNewChat()">＋</button></div>
+    <div class="searchbox">⌕ <input id="searchUsers" placeholder="Search chats or users..."></div>
+    <div class="tabs" id="chatTabs"><button class="active" data-filter="all">All</button><button data-filter="unread">Unread</button><button data-filter="groups">Groups</button></div>
+    <div id="conversationList"></div>
+  </section>
+
+  <section class="conversation">
+    <header class="conv-head">
+      <button class="back" onclick="mobileBack()">‹</button>
+      <div class="avatar" id="peerAvatar">💬</div>
+      <div class="peer"><b id="peerName">Select a chat</b><small id="peerUsername"></small><small id="peerStatus">Choose a conversation</small></div>
+      <div class="conv-actions"><button onclick="showInfo()">⌕</button><button onclick="fakeCall('Audio')">☎</button><button onclick="fakeCall('Video')">▣</button><button onclick="showInfo()">⋮</button></div>
+    </header>
+    <div class="messages" id="messages"><div class="welcome"><div>◈</div><h2>Welcome to ChitChat</h2><p>Search a username or select a chat to start.</p></div></div>
+    <div class="typing" id="typing"></div>
+    <form class="composer" id="composer">
+      <button type="button" onclick="alert('Emoji picker can be connected here.')">☺</button>
+      <input id="messageInput" autocomplete="off" placeholder="Type a message..." disabled>
+      <button type="button" onclick="alert('Attachment upload can be connected here.')">📎</button>
+      <button class="send" id="sendBtn" disabled>➤</button>
+    </form>
+  </section>
+
+  <aside class="info" id="infoPanel">
+    <button class="close" onclick="closeInfo()">×</button>
+    <div class="info-avatar" id="infoAvatar">💬</div><h2 id="infoName">Contact Info</h2><p id="infoStatus">—</p>
+    <div class="info-actions"><button onclick="focusCurrentChat()">💬<small>Message</small></button><button onclick="fakeCall('Audio')">☎<small>Call</small></button><button onclick="fakeCall('Video')">▣<small>Video</small></button></div>
+    <hr><h4>About</h4><p id="infoAbout">Select a conversation</p>
+    <h4>Members</h4><div id="memberList" class="member-list"></div>
+    <hr><button class="danger" onclick="alert('Block feature is not enabled yet.')">Block User</button>
+  </aside>
+</div>
+
+<div class="modal hidden" id="newModal"><div class="modal-card"><button class="close" onclick="closeModal('newModal')">×</button><h2>Find a User</h2><p class="modal-hint">Search by the unique username, name, or email.</p><input id="peopleSearch" placeholder="Search @username..." autocomplete="off"><div id="people"></div></div></div>
+<div class="modal hidden" id="groupModal"><div class="modal-card"><button class="close" onclick="closeModal('groupModal')">×</button><h2>Create Group</h2><input id="groupName" placeholder="Group name" maxlength="50"><p class="muted left">Select members</p><div id="groupPeople"></div><button class="primary big" onclick="createGroup()">Create Group</button></div></div>
+<script src="{{url_for('static',filename='js/chat.js')}}"></script>
+</body>
+</html>

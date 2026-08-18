@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ "Login" if mode=="login" else "Register" }} · ChitChat</title>
+<link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+</head>
+<body class="auth-body">
+<div class="auth-wrap">
+  <div class="brand">◈ <b>ChitChat</b></div>
+  <div class="auth-card">
+    <div class="auth-icon">◈</div>
+    <h1>{{"Welcome Back! 👋" if mode=="login" else "Create Account 🎉"}}</h1>
+    <p class="muted">{{"Login to continue to your chats." if mode=="login" else "Join ChitChat and connect in real time."}}</p>
+    {% with ms=get_flashed_messages(with_categories=true) %}
+      {% for cat,m in ms %}<div class="alert {{cat}}">{{m}}</div>{% endfor %}
+    {% endwith %}
+
+    {% if mode=="login" %}
+    <form method="post">
+      <label>Username or Email<input name="identity" placeholder="@username or you@example.com" required autofocus></label>
+      <label>Password<input type="password" name="password" placeholder="••••••••" required></label>
+      <div class="meta"><label class="check"><input type="checkbox"> Remember me</label><a href="#" onclick="return false">Forgot password?</a></div>
+      <button class="primary big">Login</button>
+    </form>
+    <div class="or">or continue with</div><div class="social"><button type="button">G Google</button><button type="button"> Apple</button></div>
+    <p class="switch">Don't have an account? <a href="{{url_for('register')}}">Sign up</a></p>
+    {% else %}
+    <form method="post">
+      <label>Full Name<input name="name" placeholder="John Doe" required autofocus></label>
+      <label>Unique Username<input name="username" placeholder="john_doe" minlength="3" maxlength="20" pattern="[A-Za-z0-9_.]{3,20}" required><small class="field-help">3–20 chars • letters, numbers, _ and . only</small></label>
+      <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
+      <label>Password<input type="password" name="password" minlength="6" placeholder="At least 6 characters" required></label>
+      <label>Confirm Password<input type="password" name="confirm" minlength="6" placeholder="Repeat password" required></label>
+      <label class="check"><input type="checkbox" required> I agree to Terms & Privacy</label>
+      <button class="primary big">Create Account</button>
+    </form>
+    <p class="switch">Already have an account? <a href="{{url_for('login')}}">Login</a></p>
+    {% endif %}
+  </div>
+  <p class="auth-foot">Private • Secure • Real-time messaging</p>
+</div>
+</body>
+</html>
